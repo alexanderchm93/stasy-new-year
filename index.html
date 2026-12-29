@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Новым годом, любимая</title>
+<style>
+  :root{
+    --night:#0b1026; --deep:#131a3a; --gold:#e8c46a; --gold-soft:#f0d896;
+    --ink:#f7f3ea; --muted:rgba(247,243,234,.72); --line:rgba(232,196,106,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:linear-gradient(180deg,#070b1c 0%,var(--night) 45%,#101735 100%);
+    color:var(--ink);
+    font-family:"PT Sans",Arial,sans-serif;
+    font-size:18px; line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+
+  /* ---------- фон: звёзды и снег ---------- */
+  #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .star{position:absolute;border-radius:50%;background:#fff;opacity:.5;animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.85}}
+  .flake{position:absolute;top:-8vh;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.75);animation:fall linear infinite;line-height:1;will-change:transform;pointer-events:none}
+  .flake.far{opacity:.45;filter:blur(.5px)}
+  .flake.mid{opacity:.8}
+  .flake.near{opacity:.95;filter:blur(1.2px);text-shadow:0 0 12px rgba(255,255,255,.9)}
+  @keyframes fall{
+    0%{transform:translate3d(0,-6vh,0) rotate(0)}
+    25%{transform:translate3d(calc(var(--sway,6vw) * .55),24vh,0) rotate(85deg)}
+    50%{transform:translate3d(0,51vh,0) rotate(170deg)}
+    75%{transform:translate3d(calc(var(--sway,6vw) * -.55),79vh,0) rotate(255deg)}
+    100%{transform:translate3d(0,108vh,0) rotate(340deg)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .star,.flake{animation:none}
+    .flake{display:none}
+  }
+
+  /* ---------- первый экран ---------- */
+  header{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 0}
+  .eyebrow{
+    display:inline-block;letter-spacing:.28em;text-transform:uppercase;
+    font-size:13px;color:var(--gold);border:1px solid var(--line);
+    border-radius:999px;padding:9px 18px;margin-bottom:28px;background:rgba(19,26,58,.5);
+  }
+  h1{font-size:clamp(38px,7vw,62px);line-height:1.15;margin-bottom:10px}
+  h1 .gold{color:var(--gold)}
+  .sub{color:var(--muted);font-size:19px;margin-bottom:44px}
+
+  .count{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:46px}
+  .cell{
+    min-width:88px;padding:16px 10px 12px;border-radius:14px;
+    background:linear-gradient(180deg,rgba(232,196,106,.14),rgba(232,196,106,.05));
+    border:1px solid var(--line);backdrop-filter:blur(2px);
+  }
+  .cell b{display:block;font-family:Georgia,serif;font-weight:400;font-size:34px;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+  .cell span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .arrow{color:var(--muted);font-size:14px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+  .arrow:hover{color:var(--gold)}
+
+  /* ---------- письмо ---------- */
+  main{position:relative;z-index:1;padding:24px 0 12px}
+  .section{padding:24px 0}
+  .label{letter-spacing:.26em;text-transform:uppercase;font-size:13px;color:var(--gold);margin-bottom:14px}
+  h2{font-size:clamp(28px,4.6vw,38px);line-height:1.2;margin-bottom:18px}
+  p{color:var(--muted);margin-bottom:14px;max-width:62ch}
+  p strong{color:var(--ink);font-weight:400}
+  .divider{display:flex;justify-content:center;margin:18px 0}
+  .divider svg{width:64px;height:24px;color:var(--gold);opacity:.8}
+
+  .wishes{list-style:none;margin:8px 0 8px}
+  .wishes li{
+    position:relative;padding:11px 0 11px 40px;border-bottom:1px solid rgba(232,196,106,.14);
+    color:var(--ink);font-size:18px;
+  }
+  .wishes li:last-child{border-bottom:none}
+  .wishes svg{position:absolute;left:2px;top:16px;width:20px;height:20px;color:var(--gold)}
+  .wishes li small{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+
+  .sign{margin-top:20px;text-align:center}
+  .sign .heart{width:34px;height:30px;color:var(--gold);margin-bottom:14px}
+  .sign p{margin:0;color:var(--ink);font-size:19px}
+  .sign .who{color:var(--muted);font-size:16px;margin-top:8px}
+
+  footer{position:relative;z-index:1;text-align:center;padding:18px 0 24px;color:rgba(247,243,234,.45);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+
+  .fade{transition:opacity .9s ease, transform .9s ease}
+  .fade.pre{opacity:0;transform:translateY(22px)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+  /* ---------- фотоколлаж ---------- */
+  .wrap--wide{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:12px 24px 24px}
+  .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+  .tile{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);background:var(--deep)}
+  .tile img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+  .tile.wide{grid-column:span 2}
+  .tile.wide img{aspect-ratio:16/10}
+  .tile::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 52%,rgba(7,11,28,.82) 100%)}
+  .tile figcaption{position:absolute;left:12px;right:12px;bottom:9px;z-index:2;font-size:13.5px;
+    color:var(--ink);letter-spacing:.03em;line-height:1.35;text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none}
+  @media(max-width:560px){.photo-grid{grid-template-columns:1fr}.tile.wide{grid-column:auto}
+    .tile img{aspect-ratio:4/4.4}.tile.wide img{aspect-ratio:4/3}}
+
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">31 декабря — 1 января</span>
+    <h1>С Новым годом,<br><span class="gold">любимая</span></h1>
+    <p class="sub" id="subline">До полуночи осталось совсем немного…</p>
+
+    <div class="count" id="count" aria-label="Обратный отсчёт до Нового года">
+      <div class="cell"><b id="d">—</b><span>дней</span></div>
+      <div class="cell"><b id="h">—</b><span>часов</span></div>
+      <div class="cell"><b id="m">—</b><span>минут</span></div>
+      <div class="cell"><b id="s">—</b><span>секунд</span></div>
+    </div>
+
+    <a class="arrow" href="#letter">Читать письмо ↓</a>
+  </div>
+</header>
+
+<main id="letter">
+  <div class="wrap">
+    <div class="section fade">
+      <div class="label">Письмо тебе</div>
+      <h2>Этот год мы прожили вместе — и это главное</h2>
+      <p>Год получился непростым. Мы много чего достроили своими руками: и стены, и планы, и, честно говоря, самих себя. Были вечера, когда устали оба, и разговоры, после которых хотелось просто помолчать рядышком. Мы это прошли — вместе.</p>
+      <p>Я снова убеждаюсь в простой вещи: самое ценное, что я построил за всю жизнь — это <strong>наша семья</strong>. Не квадратные метры и не строчки в документах, а вот это самое — ты рядом, разговор до полуночи о том, о сём.</p>
+      <p>Спасибо тебе за то, что ты выбираешь нас — снова и снова. Я это вижу. Я этим горжусь. И я тебя очень-очень люблю.</p>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 64 24" fill="none"><path d="M2 12h18m24 0h18M32 2v20M32 2l-4 4m4-4l4 4M32 22l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <div class="section fade">
+      <h2>Желаю тебе в новом году</h2>
+      <ul class="wishes">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Спокойствия и лёгкости — чтобы тревоги остались в уходящем году.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Чтобы все домашние проекты шли без ЧП.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 19l5-5m2-2l2-2c2-2 5-3 7-3s1 5-1 7l-2 2m-6-4l-2 2c-2 2-3 5-3 7s5 1 7-1l2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Чтобы твои вложения наконец оценили по достоинству.
+          <small>А руководителя, который вечно «вот-вот уволится», пусть сменят на того, кто с первого дня поймёт, какой клад ему достался.</small>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Со мной — опору из железобетона: самую крепкую, без трещин и надломов.
+          <small>И чтобы со мной было легко — легкость и dolce vita включены.</small>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section fade">
+      <div class="sign">
+        <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>
+        <p>Я очень-очень тебя люблю. С праздником!</p>
+        <div class="who">Твой супруг</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</main>
+
+<div class="wrap--wide">
+  <div class="section fade">
+    <div class="label">Наш год в кадрах</div>
+    <h2>Год, который мы построили вместе</h2>
+    <p>Мозаика из лучшего, что было.</p>
+    <div class="photo-grid"><figure class="tile wide"><img loading="lazy" style="object-position:50% 22%" src="photos/wedding.jpg" alt="Свадьба: проект «Вместе» сдан в эксплуатацию досрочно"><figcaption>Свадьба: проект «Вместе» сдан в эксплуатацию досрочно</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 30%" src="photos/wedding2.jpg" alt="Ещё один кадр — для семейного архива"><figcaption>Ещё один кадр — для семейного архива</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 28%" src="photos/friends_wedding.jpg" alt="Свадьба друзей: работаем на опережение"><figcaption>Свадьба друзей: работаем на опережение</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 45%" src="photos/istanbul.jpg" alt="Стамбул: коты остались под большим впечатлением"><figcaption>Стамбул: коты остались под большим впечатлением</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 40%" src="photos/az.jpg" alt="Баку: голубь официально подтвердил наш статус"><figcaption>Баку: голубь официально подтвердил наш статус</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 45%" src="photos/georgia.jpg" alt="Грузия: платок года по версии всех подиумов"><figcaption>Грузия: платок года по версии всех подиумов</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 50%" src="photos/georgia2.jpg" alt="Сверху пейзаж, снизу — самый красивый пейзаж"><figcaption>Сверху пейзаж, снизу — самый красивый пейзаж</figcaption></figure><figure class="tile wide"><img loading="lazy" style="object-position:50% 50%" src="photos/turkey.jpg" alt="Турция: по-нашему — значит нарядно"><figcaption>Турция: по-нашему — значит нарядно</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 50%" src="photos/renovation_start.jpg" alt="Так выглядела «историческая ценность» до вмешательства"><figcaption>Так выглядела «историческая ценность» до вмешательства</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 50%" src="photos/renovation_process.jpg" alt="Дизайнерский бетон, лимитированная серия"><figcaption>Дизайнерский бетон, лимитированная серия</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 30%" src="photos/cooking.jpg" alt="Шеф. Просто шеф"><figcaption>Шеф. Просто шеф</figcaption></figure><figure class="tile"><img loading="lazy" style="object-position:50% 35%" src="photos/cat_stand_2.jpg" alt="Реакция на наши планы на 2027 год"><figcaption>Реакция на наши планы на 2027 год</figcaption></figure><figure class="tile wide"><img loading="lazy" style="object-position:50% 50%" src="photos/new_flat.jpg" alt="Переезд из Котельников в Северное Чертаново: уровень жизни вырос на 300%. Так и было задумано"><figcaption>Переезд из Котельников в Северное Чертаново: уровень жизни вырос на 300%. Так и было задумано</figcaption></figure><figure class="tile wide"><img loading="lazy" style="object-position:50% 28%" src="photos/newyear_magic.jpg" alt="Дед Мороз и Снегурочка выходного дня ✨"><figcaption>Дед Мороз и Снегурочка выходного дня ✨</figcaption></figure></div>
+  </div>
+</div>
+
+
+<footer>2026 → 2027 · сделано с любовью</footer>
+
+<script>
+(function(){
+  var sky = document.getElementById('sky');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function rnd(a,b){return a + Math.random()*(b-a)}
+
+  // звёзды
+  for (var i=0;i<70;i++){
+    var st = document.createElement('i');
+    st.className='star';
+    var s = rnd(1,2.6);
+    st.style.cssText = 'left:'+rnd(0,100)+'vw;top:'+rnd(0,100)+'vh;width:'+s+'px;height:'+s+'px;'+
+      'animation-delay:'+rnd(0,4)+'s;animation-duration:'+rnd(3,7)+'s';
+    sky.appendChild(st);
+  }
+  // снег: три слоя глубины
+  if(!reduced){
+    var layers = [
+      ['far', 34, 9, 14, 18, 28],
+      ['mid', 28, 16, 26, 10, 18],
+      ['near', 16, 30, 44, 7, 11]
+    ];
+    layers.forEach(function(L){
+      for (var j=0;j<L[1];j++){
+        var f = document.createElement('i');
+        f.className='flake '+L[0];
+        f.textContent='❄\uFE0E❅\uFE0E❆\uFE0E'[Math.floor(rnd(0,3))];
+        f.style.cssText = 'left:'+rnd(0,100)+'vw;font-size:'+rnd(L[2],L[3])+'px;'+
+          '--sway:'+rnd(-12,12)+'vw;animation-duration:'+rnd(L[4],L[5])+'s;'+
+          'animation-delay:'+rnd(-30,0)+'s;font-family:Arial';
+        sky.appendChild(f);
+      }
+    });
+  }
+
+  // обратный отсчёт до 00:00 1 января 2027
+  var target = new Date(2027,0,1,0,0,0);
+  var d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
+  var sub=document.getElementById('subline');
+  function tick(){
+    var diff = target - new Date();
+    if(diff<=0){
+      sub.textContent='Полночь наступила — с Новым 2027 годом!';
+      d.textContent='0';h.textContent='0';m.textContent='0';s.textContent='0';
+      return;
+    }
+    var sec = Math.floor(diff/1000);
+    d.textContent = Math.floor(sec/86400);
+    h.textContent = Math.floor(sec%86400/3600);
+    m.textContent = Math.floor(sec%3600/60);
+    s.textContent = sec%60;
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  // мягкое появление блоков
+  var els = document.querySelectorAll('.fade');
+  if('IntersectionObserver' in window && !reduced){
+    els.forEach(function(el){el.classList.add('pre')});
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}
+      });
+    },{threshold:.18});
+    els.forEach(function(el){io.observe(el)});
+  }
+})();
+</script>
+</body>
+</html>
