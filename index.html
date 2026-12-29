@@ -259,5 +259,30 @@
   }
 })();
 </script>
+<script>
+/* ВРЕМЕННАЯ ДИАГНОСТИКА: отчёт о загрузке фото */
+(function(){
+  function report(){
+    var imgs = document.querySelectorAll('.tile img');
+    var lines = ['ДИАГНОСТИКА ' + imgs.length + ' фото, страница: ' + location.pathname];
+    for (var k=0;k<imgs.length;k++){
+      var im = imgs[k];
+      var st;
+      if (im.complete && im.naturalWidth > 0) st = 'OK';
+      else if (im.complete) st = 'ОШИБКА ЗАГРУЗКИ';
+      else st = 'не грузится (висит)';
+      lines.push((k+1) + '. ' + im.getAttribute('src') + ' -> ' + st);
+    }
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.92);' +
+      'color:#fff;font:12px/1.5 monospace;padding:10px;max-height:45vh;overflow:auto;white-space:pre';
+    box.textContent = lines.join('\n');
+    document.body.appendChild(box);
+  }
+  if (document.readyState === 'complete') setTimeout(report, 2000);
+  else window.addEventListener('load', function(){ setTimeout(report, 2000); });
+})();
+</script>
+
 </body>
 </html>
